@@ -2,15 +2,15 @@ package tech.pacifici.graphmanager.dto
 
 data class EdgeDTO(
     val fromId: Int,
-    val toId: Int
+    val toId: Int,
 )
 
 data class EdgeResponse(
     val fromId: Int?,
-    val toId: Int?
+    val toId: Int?,
 )
 
 data class NodeTreeDTO(
     val id: Int?,
-    val children: MutableList<NodeTreeDTO> = mutableListOf()
+    val children: MutableList<NodeTreeDTO> = mutableListOf(),
 )

@@ -1,9 +1,12 @@
 plugins {
-    id("org.springframework.boot") version "3.2.0"
-    id("io.spring.dependency-management") version "1.1.4"
+    val kotlinVersion = "2.1.21"
+    id("org.springframework.boot") version "3.3.4"
+    id("io.spring.dependency-management") version "1.1.7"
     id("org.jooq.jooq-codegen-gradle") version "3.20.1"
-    kotlin("plugin.spring") version "1.9.20"
-    kotlin("jvm") version "2.1.21"
+    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.23"
+    id("com.diffplug.spotless") version "7.2.1"
+    kotlin("plugin.spring") version kotlinVersion
+    kotlin("jvm") version kotlinVersion
 }
 
 group = "tech.pacifici.graphmanager"
@@ -23,17 +26,29 @@ dependencies {
     implementation("org.liquibase:liquibase-core")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
 
-    api("org.jooq:jooq:${jooqVersion}")
+    api("org.jooq:jooq:$jooqVersion")
 
     jooqCodegen("jakarta.xml.bind:jakarta.xml.bind-api:4.0.1")
-    jooqCodegen("org.jooq:jooq-meta:${jooqVersion}")
-    jooqCodegen("org.jooq:jooq-meta-extensions:${jooqVersion}")
+    jooqCodegen("org.jooq:jooq-meta:$jooqVersion")
+    jooqCodegen("org.jooq:jooq-meta-extensions:$jooqVersion")
 
     runtimeOnly("org.postgresql:postgresql")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.3.1")
+}
+
+spotless {
+    kotlin {
+        target("**/*.kt")
+        targetExclude("**/build/**/*.kt")
+        ktlint()
+    }
+    kotlinGradle {
+        target("*.gradle.kts")
+        ktlint()
+    }
 }
 
 sourceSets {

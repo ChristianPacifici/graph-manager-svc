@@ -1,20 +1,19 @@
 package tech.pacifici.graphmanager.services
 
+import org.jooq.DSLContext
+import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import tech.pacifici.graphmanager.dto.NodeTreeDTO
 import tech.pacifici.graphmanager.exception.DuplicateResourceException
 import tech.pacifici.graphmanager.exception.ResourceNotFoundException
 import tech.pacifici.graphmanager.model.tables.records.EdgeRecord
 import tech.pacifici.graphmanager.model.tables.references.EDGE
-import org.jooq.DSLContext
-import org.springframework.stereotype.Service
-import org.springframework.transaction.annotation.Transactional
-import java.util.LinkedList
-import java.util.Queue
-
+import java.util.*
 
 @Service
-class NodeManagerService(private val dsl: DSLContext) {
-
+class GraphManagerService(
+    private val dsl: DSLContext,
+) {
     /**
      * Creates a new edge between two nodes.
      * @param fromId The ID of the source node.
@@ -22,13 +21,19 @@ class NodeManagerService(private val dsl: DSLContext) {
      * @return The created EdgeRecord, or null if creation failed.
      */
     @Transactional
-    fun createEdge(fromId: Int, toId: Int): EdgeRecord? {
+    fun createEdge(
+        fromId: Int,
+        toId: Int,
+    ): EdgeRecord? {
         val newEdge = dsl.newRecord(EDGE)
         newEdge.fromId = fromId
         newEdge.toId = toId
         val rowsInserted = newEdge.store()
-        return if (rowsInserted > 0) newEdge
-        else throw DuplicateResourceException("Error inserting Edge")
+        return if (rowsInserted > 0) {
+            newEdge
+        } else {
+            throw DuplicateResourceException("Error inserting Edge")
+        }
     }
 
     /**
@@ -37,12 +42,15 @@ class NodeManagerService(private val dsl: DSLContext) {
      * @param toId The ID of the target node.
      * @return The found EdgeRecord, or null if not found.
      */
-    fun findEdge(fromId: Int, toId: Int): EdgeRecord? {
-        return dsl.selectFrom(EDGE)
+    fun findEdge(
+        fromId: Int,
+        toId: Int,
+    ): EdgeRecord? =
+        dsl
+            .selectFrom(EDGE)
             .where(EDGE.FROM_ID.eq(fromId))
             .and(EDGE.TO_ID.eq(toId))
             .fetchOne()
-    }
 
     /**
      * Constructs a tree-like structure of nodes and their children starting from a given root node.
@@ -55,10 +63,12 @@ class NodeManagerService(private val dsl: DSLContext) {
      * does not exist in the database.
      */
     fun getTreeByRootNode(rootId: Int): NodeTreeDTO {
-        val rootExists = dsl.selectCount()
-            .from(EDGE)
-            .where(EDGE.FROM_ID.eq(rootId))
-            .fetchOne(0, Int::class.java)!! >= 0
+        val rootExists =
+            dsl
+                .selectCount()
+                .from(EDGE)
+                .where(EDGE.FROM_ID.eq(rootId))
+                .fetchOne(0, Int::class.java)!! >= 0
         if (!rootExists) {
             throw ResourceNotFoundException("Node $rootId not found.")
         }
@@ -68,10 +78,12 @@ class NodeManagerService(private val dsl: DSLContext) {
 
         while (queue.isNotEmpty()) {
             val currentNode = queue.poll()
-            val childEdges = dsl.select(EDGE.TO_ID)
-                .from(EDGE)
-                .where(EDGE.FROM_ID.eq(currentNode.id))
-                .fetch()
+            val childEdges =
+                dsl
+                    .select(EDGE.TO_ID)
+                    .from(EDGE)
+                    .where(EDGE.FROM_ID.eq(currentNode.id))
+                    .fetch()
             // populating children
             for (edge in childEdges) {
                 val childId: Int? = edge.value1()
@@ -83,11 +95,13 @@ class NodeManagerService(private val dsl: DSLContext) {
         return root
     }
 
-    fun deleteEdge(fromId: Int, toId: Int): Int {
-        return dsl.deleteFrom(EDGE)
+    fun deleteEdge(
+        fromId: Int,
+        toId: Int,
+    ): Int =
+        dsl
+            .deleteFrom(EDGE)
             .where(EDGE.FROM_ID.eq(fromId))
             .and(EDGE.TO_ID.eq(toId))
             .execute()
-    }
-
 }

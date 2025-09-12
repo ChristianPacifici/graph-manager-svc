@@ -1,34 +1,28 @@
 package tech.pacifici.graphmanager.controller
 
+import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
+import org.mockito.kotlin.*
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
 import tech.pacifici.graphmanager.dto.EdgeDTO
 import tech.pacifici.graphmanager.dto.EdgeResponse
 import tech.pacifici.graphmanager.dto.NodeTreeDTO
 import tech.pacifici.graphmanager.exception.DuplicateResourceException
 import tech.pacifici.graphmanager.model.tables.records.EdgeRecord
-import tech.pacifici.graphmanager.services.NodeManagerService
-import org.junit.jupiter.api.Assertions
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertThrows
-import org.mockito.kotlin.any
-import org.mockito.kotlin.mock
-import org.mockito.kotlin.never
-import org.mockito.kotlin.times
-import org.mockito.kotlin.verify
-import org.mockito.kotlin.whenever
-import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
+import tech.pacifici.graphmanager.services.GraphManagerService
 
 class NodeManagerControllerApiTest {
-
-    private lateinit var nodeManagerService: NodeManagerService
-    private lateinit var nodeManagerControllerApi: NodeManagerControllerApi
+    private lateinit var graphManagerService: GraphManagerService
+    private lateinit var graphManagerControllerApi: GraphManagerControllerApi
 
     @BeforeEach
     fun setUp() {
         // Initialize the mocks before each test.
-        nodeManagerService = mock()
-        nodeManagerControllerApi = NodeManagerControllerApi(nodeManagerService)
+        graphManagerService = mock()
+        graphManagerControllerApi = GraphManagerControllerApi(graphManagerService)
     }
 
     @Test
@@ -41,13 +35,13 @@ class NodeManagerControllerApiTest {
         val request = EdgeDTO(fromId = fromId, toId = toId)
         val edgeRecordMock = mock<EdgeRecord>()
 
-        whenever(nodeManagerService.findEdge(fromId, toId)).thenReturn(null)
-        whenever(nodeManagerService.createEdge(fromId, toId)).thenReturn(edgeRecordMock)
+        whenever(graphManagerService.findEdge(fromId, toId)).thenReturn(null)
+        whenever(graphManagerService.createEdge(fromId, toId)).thenReturn(edgeRecordMock)
         whenever(edgeRecordMock.fromId).thenReturn(fromId)
         whenever(edgeRecordMock.toId).thenReturn(toId)
 
         // Act
-        val response: ResponseEntity<EdgeResponse> = nodeManagerControllerApi.createEdge(requestId, correlationId, request)
+        val response: ResponseEntity<EdgeResponse> = graphManagerControllerApi.createEdge(requestId, correlationId, request)
 
         // Assert
         Assertions.assertEquals(HttpStatus.CREATED, response.statusCode)
@@ -56,8 +50,8 @@ class NodeManagerControllerApiTest {
         Assertions.assertEquals(toId, response.body?.toId)
 
         // Verify that the service methods were called as expected.
-        verify(nodeManagerService, times(1)).findEdge(fromId, toId)
-        verify(nodeManagerService, times(1)).createEdge(fromId, toId)
+        verify(graphManagerService, times(1)).findEdge(fromId, toId)
+        verify(graphManagerService, times(1)).createEdge(fromId, toId)
     }
 
     @Test
@@ -71,16 +65,16 @@ class NodeManagerControllerApiTest {
         val existingEdgeRecord = mock<EdgeRecord>()
 
         // Mock the service call to return an existing edge.
-        whenever(nodeManagerService.findEdge(fromId, toId)).thenReturn(existingEdgeRecord)
+        whenever(graphManagerService.findEdge(fromId, toId)).thenReturn(existingEdgeRecord)
 
         // Act & Assert
         assertThrows<DuplicateResourceException> {
-            nodeManagerControllerApi.createEdge(requestId, correlationId, request)
+            graphManagerControllerApi.createEdge(requestId, correlationId, request)
         }
 
         // Verify that createEdge was never called.
-        verify(nodeManagerService, times(1)).findEdge(fromId, toId)
-        verify(nodeManagerService, never()).createEdge(any(), any())
+        verify(graphManagerService, times(1)).findEdge(fromId, toId)
+        verify(graphManagerService, never()).createEdge(any(), any())
     }
 
     @Test
@@ -91,14 +85,14 @@ class NodeManagerControllerApiTest {
         val fromId = 1
         val toId = 2
 
-        whenever(nodeManagerService.deleteEdge(fromId, toId)).thenReturn(1)
-        val response: ResponseEntity<Void> = nodeManagerControllerApi.removeEdge(requestId, correlationId, fromId, toId)
+        whenever(graphManagerService.deleteEdge(fromId, toId)).thenReturn(1)
+        val response: ResponseEntity<Void> = graphManagerControllerApi.removeEdge(requestId, correlationId, fromId, toId)
 
         // Assert
         Assertions.assertEquals(HttpStatus.NO_CONTENT, response.statusCode)
 
         // Verify that the service method was called.
-        verify(nodeManagerService, times(1)).deleteEdge(fromId, toId)
+        verify(graphManagerService, times(1)).deleteEdge(fromId, toId)
     }
 
     @Test
@@ -110,10 +104,10 @@ class NodeManagerControllerApiTest {
         val expectedNodeTree = NodeTreeDTO(id = nodeId, children = mutableListOf())
 
         // Mock the service call to return a NodeTreeDto.
-        whenever(nodeManagerService.getTreeByRootNode(nodeId)).thenReturn(expectedNodeTree)
+        whenever(graphManagerService.getTreeByRootNode(nodeId)).thenReturn(expectedNodeTree)
 
         // Act
-        val result: NodeTreeDTO = nodeManagerControllerApi.getEdgeTree(requestId, correlationId, nodeId)
+        val result: NodeTreeDTO = graphManagerControllerApi.getEdgeTree(requestId, correlationId, nodeId)
 
         // Assert
         Assertions.assertNotNull(result)
@@ -121,6 +115,6 @@ class NodeManagerControllerApiTest {
         Assertions.assertEquals(expectedNodeTree, result)
 
         // Verify that the service method was called.
-        verify(nodeManagerService, times(1)).getTreeByRootNode(nodeId)
+        verify(graphManagerService, times(1)).getTreeByRootNode(nodeId)
     }
 }
