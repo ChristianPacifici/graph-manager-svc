@@ -1,5 +1,12 @@
 ## Kotlin Microservice with Spring Boot  
 
+[![Java 21](https://img.shields.io/badge/Java-21-blue.svg)](https://openjdk.org/projects/jdk/21/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.1.21-purple.svg)](https://kotlinlang.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-green.svg)](https://spring.io/projects/spring-boot)
+[![Gradle](https://img.shields.io/badge/Gradle-8.x-orange.svg)](https://gradle.org/)
+[![jOOQ](https://img.shields.io/badge/jOOQ-3.x-red.svg)](https://www.jooq.org/)
+
+
 ## Introduction
 
 
@@ -7,7 +14,7 @@
 
 | Technology      | Version | Purpose                          |
 |-----------------|---------|----------------------------------|
-| **Spring Boot** | 3.2.0   | Application framework            |
+| **Spring Boot** | 3.3.4   | Application framework            |
 | **Kotlin**      | 2.1.21  | Programming language             |
 | **Java**        | 21      | Runtime platform                 |
 | **Gradle**      | 8.13    | Build tool                       |
@@ -29,8 +36,8 @@
 1. Clone the repository
 
 ```bash
-git clone https://github.com/piomin/sample-spring-kotlin-microservice.git
-cd sample-spring-kotlin-microservice
+git clone https://github.com/ChristianPacifici/graph-manager-svc.git
+cd graph-manager-svc
 ```
 
 2. build with gradle wrapper/docker
@@ -44,7 +51,7 @@ or alternatively
 ```bash
 ./build-docker.sh
 ```
-this will create the docker-container for the service
+this will create the docker-container for the service,
 or you can do this via command line 
 
 ```bash
@@ -52,7 +59,7 @@ docker build -t graph-manager-svc .
 ```
 
 3. Run the service
-if you want to immediately start testing the service and you have docker 
+if you want to immediately start testing the service, and you have docker 
  installed, you can directly lunch
 
 ```bash
