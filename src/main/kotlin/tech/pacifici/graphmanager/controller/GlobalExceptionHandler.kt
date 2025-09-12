@@ -1,9 +1,9 @@
-package com.prewave.nodemanager.controller
+package tech.pacifici.graphmanager.controller
 
-import com.prewave.nodemanager.exception.DuplicateResourceException
-import com.prewave.nodemanager.exception.InvalidOperationException
-import com.prewave.nodemanager.exception.ResourceNotFoundException
-import com.prewave.nodemanager.interceptor.MdcInterceptor
+import tech.pacifici.graphmanager.exception.DuplicateResourceException
+import tech.pacifici.graphmanager.exception.InvalidOperationException
+import tech.pacifici.graphmanager.exception.ResourceNotFoundException
+import tech.pacifici.graphmanager.interceptor.MdcInterceptor
 import org.slf4j.MDC
 import org.springframework.beans.TypeMismatchException
 import org.springframework.dao.CannotAcquireLockException

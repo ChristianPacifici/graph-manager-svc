@@ -6,7 +6,7 @@ plugins {
     kotlin("jvm") version "2.1.21"
 }
 
-group = "com.prewave.nodemanager"
+group = "tech.pacifici.graphmanager"
 version = "1.0-SNAPSHOT"
 
 val jooqVersion by extra("3.20.1")
@@ -63,7 +63,7 @@ jooq {
             }
             target {
                 directory = "build/generated-sources/jooq"
-                packageName = "com.prewave.nodemanager.model"
+                packageName = "tech.pacifici.graphmanager.model"
             }
             kotlin {
             }

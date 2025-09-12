@@ -1,6 +1,6 @@
-package com.prewave.nodemanager.configuration
+package tech.pacifici.graphmanager.configuration
 
-import com.prewave.nodemanager.interceptor.MdcInterceptor
+import tech.pacifici.graphmanager.interceptor.MdcInterceptor
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.context.annotation.Configuration
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry

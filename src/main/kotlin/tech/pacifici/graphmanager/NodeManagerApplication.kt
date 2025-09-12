@@ -1,4 +1,4 @@
-package com.prewave.nodemanager
+package tech.pacifici.graphmanager
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication

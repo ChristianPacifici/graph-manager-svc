@@ -1,16 +1,16 @@
-package com.prewave.nodemanager.controller
+package tech.pacifici.graphmanager.controller
 
-import com.prewave.nodemanager.dto.EdgeDTO
-import com.prewave.nodemanager.dto.EdgeResponse
-import com.prewave.nodemanager.dto.NodeTreeDTO
-import com.prewave.nodemanager.exception.DuplicateResourceException
-import com.prewave.nodemanager.services.NodeManagerService
+import tech.pacifici.graphmanager.dto.EdgeDTO
+import tech.pacifici.graphmanager.dto.EdgeResponse
+import tech.pacifici.graphmanager.dto.NodeTreeDTO
+import tech.pacifici.graphmanager.exception.DuplicateResourceException
+import tech.pacifici.graphmanager.services.NodeManagerService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
 @RestController
-@RequestMapping("/v1/node-manager")
+@RequestMapping("/v1/graph-manager")
 class NodeManagerControllerApi(private val nodeManagerService: NodeManagerService) {
 
     @PostMapping("/edges")

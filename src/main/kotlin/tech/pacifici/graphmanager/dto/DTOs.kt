@@ -1,4 +1,4 @@
-package com.prewave.nodemanager.dto
+package tech.pacifici.graphmanager.dto
 
 data class EdgeDTO(
     val fromId: Int,

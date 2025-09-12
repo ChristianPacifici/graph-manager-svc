@@ -48,7 +48,7 @@ this will create the docker-container for the service
 or you can do this via command line 
 
 ```bash
-docker build -t node-manager-svc .
+docker build -t graph-manager-svc .
 ```
 
 3. Run the service
@@ -76,9 +76,9 @@ docker-compose up
 
 | Method | Endpoint                               | Description                                                    |
 |--------|----------------------------------------|----------------------------------------------------------------|
-| POST   | /v1/node-manager/edges                 | Create and Edge                                                |
-| GET    | /v1/node-manager/edges/tree/{Id}       | Get a tree of the edges, passing the desired root id using BFS |
-| DELETE | /v1/node-manager/edges/{fromId}/{toId} | Delete edge by id from and id to                               |
+| POST   | /v1/graph-manager/edges                 | Create and Edge                                                |
+| GET    | /v1/graph-manager/edges/tree/{Id}       | Get a tree of the edges, passing the desired root id using BFS |
+| DELETE | /v1/graph-manager/edges/{fromId}/{toId} | Delete edge by id from and id to                               |
 
 ## Testing
 A postman collection in available in /src/test/postman
@@ -105,7 +105,7 @@ curl http://localhost:8080/actuator/prometheus
 ## Project Structure
 
 ```text
-node-manager-svc/
+graph-manager-svc/
 ├── gradle/
 ├── src/
 │   ├── main/kotlin/com/prewave/nodemager/configuration

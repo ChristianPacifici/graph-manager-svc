@@ -1,3 +1,3 @@
 #!/bin/bash
 
-docker build -t node-manager-svc .
+docker build -t graph-manager-svc .

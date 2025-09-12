@@ -1,4 +1,4 @@
-package com.prewave.nodemanager.interceptor
+package tech.pacifici.graphmanager.interceptor
 
 import org.slf4j.MDC
 import org.springframework.stereotype.Component

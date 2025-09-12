@@ -1,10 +1,10 @@
-package com.prewave.nodemanager.services
+package tech.pacifici.graphmanager.services
 
-import com.prewave.nodemanager.dto.NodeTreeDTO
-import com.prewave.nodemanager.exception.DuplicateResourceException
-import com.prewave.nodemanager.exception.ResourceNotFoundException
-import com.prewave.nodemanager.model.tables.records.EdgeRecord
-import com.prewave.nodemanager.model.tables.references.EDGE
+import tech.pacifici.graphmanager.dto.NodeTreeDTO
+import tech.pacifici.graphmanager.exception.DuplicateResourceException
+import tech.pacifici.graphmanager.exception.ResourceNotFoundException
+import tech.pacifici.graphmanager.model.tables.records.EdgeRecord
+import tech.pacifici.graphmanager.model.tables.references.EDGE
 import org.jooq.DSLContext
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -49,9 +49,9 @@ class NodeManagerService(private val dsl: DSLContext) {
      * The method performs a Breadth-First Search (BFS) to traverse the graph and build the tree.
      *
      * @param rootId The ID of the root node from which to start the tree traversal.
-     * @return A {@link com.prewave.nodemanager.controller.dto.NodeTreeDto} representing the root of the tree,
+     * @return A {@link tech.pacifici.graphmanager.controller.dto.NodeTreeDto} representing the root of the tree,
      * including all its descendants.
-     * @throws com.prewave.nodemanager.exception.ResourceNotFoundException if the specified root node
+     * @throws tech.pacifici.graphmanager.exception.ResourceNotFoundException if the specified root node
      * does not exist in the database.
      */
     fun getTreeByRootNode(rootId: Int): NodeTreeDTO {

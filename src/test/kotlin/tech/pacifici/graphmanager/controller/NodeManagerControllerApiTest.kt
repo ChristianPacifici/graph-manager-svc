@@ -1,11 +1,11 @@
-package com.prewave.nodemanager.controller
+package tech.pacifici.graphmanager.controller
 
-import com.prewave.nodemanager.dto.EdgeDTO
-import com.prewave.nodemanager.dto.EdgeResponse
-import com.prewave.nodemanager.dto.NodeTreeDTO
-import com.prewave.nodemanager.exception.DuplicateResourceException
-import com.prewave.nodemanager.model.tables.records.EdgeRecord
-import com.prewave.nodemanager.services.NodeManagerService
+import tech.pacifici.graphmanager.dto.EdgeDTO
+import tech.pacifici.graphmanager.dto.EdgeResponse
+import tech.pacifici.graphmanager.dto.NodeTreeDTO
+import tech.pacifici.graphmanager.exception.DuplicateResourceException
+import tech.pacifici.graphmanager.model.tables.records.EdgeRecord
+import tech.pacifici.graphmanager.services.NodeManagerService
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
